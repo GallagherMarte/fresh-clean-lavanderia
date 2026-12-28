@@ -385,22 +385,76 @@
     if (event.key === "ArrowRight") showGalleryItem(galleryIndex + 1);
   });
 
-  document.querySelectorAll(".short-preview").forEach((preview) => {
+  const carousel = document.querySelector(".shorts-carousel");
+  const stage = carousel.querySelector(".shorts-stage");
+  const frames = [...stage.querySelectorAll(".short-frame")];
+  const previews = frames.map((frame) => frame.querySelector(".short-preview"));
+  const videoLinks = [...carousel.querySelectorAll(".short-link")];
+  const videoCount = carousel.querySelector(".shorts-count");
+  let currentVideo = 0;
+  let activePlayer;
+
+  const wrapVideo = (index) => (index + frames.length) % frames.length;
+
+  function showVideo(index) {
+    const focusWasOnStage = stage.contains(document.activeElement);
+    if (activePlayer) {
+      activePlayer.remove();
+      previews[currentVideo].hidden = false;
+      activePlayer = undefined;
+    }
+
+    currentVideo = wrapVideo(index);
+    frames.forEach((frame, position) => {
+      const isCurrent = position === currentVideo;
+      const isPrevious = position === wrapVideo(currentVideo - 1);
+      const isNext = position === wrapVideo(currentVideo + 1);
+      const isVisible = isCurrent || isPrevious || isNext;
+      frame.inert = !isVisible;
+      if (isVisible) {
+        frame.dataset.position = isCurrent ? "center" : isPrevious ? "previous" : "next";
+      } else {
+        delete frame.dataset.position;
+      }
+      previews[position].setAttribute("aria-label", `${isCurrent ? "Reproducir" : "Centrar"}: ${frame.dataset.videoLabel}`);
+      videoLinks[position].hidden = !isCurrent;
+    });
+    videoCount.textContent = `${currentVideo + 1} / ${frames.length}`;
+    if (focusWasOnStage) previews[currentVideo].focus({ preventScroll: true });
+  }
+
+  previews.forEach((preview, index) => {
     const thumbnail = preview.querySelector("img");
     const template = preview.nextElementSibling;
     thumbnail.addEventListener("error", () => { thumbnail.hidden = true; });
     if (thumbnail.complete && !thumbnail.naturalWidth) thumbnail.hidden = true;
-    preview.parentElement.hidden = false;
-    preview.hidden = false;
+    frames[index].hidden = false;
     preview.addEventListener("click", () => {
-      const player = template.content.firstElementChild.cloneNode();
-      const url = new URL(player.src);
+      if (index !== currentVideo) {
+        showVideo(index);
+        return;
+      }
+      activePlayer = template.content.firstElementChild.cloneNode();
+      const url = new URL(activePlayer.src);
       url.searchParams.set("autoplay", "1");
-      player.src = url.href;
-      preview.replaceWith(player);
-      player.focus();
+      activePlayer.src = url.href;
+      preview.hidden = true;
+      preview.after(activePlayer);
+      activePlayer.focus();
     });
   });
+
+  carousel.querySelectorAll("[data-video-step]").forEach((control) => {
+    control.addEventListener("click", () => showVideo(currentVideo + Number(control.dataset.videoStep)));
+  });
+  carousel.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    showVideo(currentVideo + (event.key === "ArrowRight" ? 1 : -1));
+  });
+  showVideo(0);
+  carousel.querySelector(".shorts-controls").hidden = false;
 
   refreshStoredRequests();
 })();
