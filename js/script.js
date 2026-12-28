@@ -17,9 +17,6 @@
   const dateInput = document.getElementById("pickup-date");
   const quantityInput = document.getElementById("quantity");
   const quantityUnit = document.getElementById("quantity-unit");
-  const video = document.getElementById("demo-video");
-  const videoFallback = document.getElementById("video-fallback");
-
   if (!form) return;
 
   document.getElementById("current-year").textContent = String(new Date().getFullYear());
@@ -388,11 +385,21 @@
     if (event.key === "ArrowRight") showGalleryItem(galleryIndex + 1);
   });
 
-  video.addEventListener("error", () => {
-    videoFallback.hidden = false;
-  });
-  video.addEventListener("loadeddata", () => {
-    videoFallback.hidden = true;
+  document.querySelectorAll(".short-preview").forEach((preview) => {
+    const thumbnail = preview.querySelector("img");
+    const template = preview.nextElementSibling;
+    thumbnail.addEventListener("error", () => { thumbnail.hidden = true; });
+    if (thumbnail.complete && !thumbnail.naturalWidth) thumbnail.hidden = true;
+    preview.parentElement.hidden = false;
+    preview.hidden = false;
+    preview.addEventListener("click", () => {
+      const player = template.content.firstElementChild.cloneNode();
+      const url = new URL(player.src);
+      url.searchParams.set("autoplay", "1");
+      player.src = url.href;
+      preview.replaceWith(player);
+      player.focus();
+    });
   });
 
   refreshStoredRequests();
