@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title">
+  <title id="title">Frescura y cuidado para tus prendas</title>
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0e3c66"/><stop offset="1" stop-color="#1689b8"/></linearGradient></defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <circle cx="480" cy="293" r="155" fill="#fff" opacity=".12"/>
+  <circle cx="480" cy="293" r="115" fill="#fff" opacity=".18"/>
+  <path d="M450 226v134l111-67-111-67Z" fill="#fff"/>
+  <circle cx="229" cy="170" r="18" fill="#c8f2fc" opacity=".8"/>
+  <circle cx="703" cy="137" r="12" fill="#c8f2fc" opacity=".7"/>
+  <circle cx="749" cy="424" r="22" fill="#c8f2fc" opacity=".7"/>
+  <circle cx="274" cy="438" r="11" fill="#c8f2fc" opacity=".8"/>
+  <path d="M175 503c114-39 190-24 305 1s202 30 308-4" fill="none" stroke="#c8f2fc" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 680" role="img" aria-labelledby="title desc">
+  <title id="title">Lavadora y textiles limpios</title>
+  <desc id="desc">Ilustración de una lavadora celeste junto a toallas dobladas y burbujas.</desc>
+  <defs>
+    <linearGradient id="wash" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f8fdff"/>
+      <stop offset="1" stop-color="#d8f3ff"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#d9f6ff"/>
+      <stop offset="1" stop-color="#8bd8f3"/>
+    </linearGradient>
+  </defs>
+  <path d="M75 566c24-76 9-141 45-215 42-86 94-88 151-151 58-64 75-136 173-147 111-13 202 62 237 157 39 106-17 172-10 279 4 58 26 98 7 132-28 48-130 42-212 30-103-15-193-2-294-1-55 0-115-10-97-84Z" fill="#eaf8fd"/>
+  <circle cx="640" cy="114" r="13" fill="#75cfed"/>
+  <circle cx="676" cy="165" r="8" fill="#b3eaf8"/>
+  <circle cx="116" cy="190" r="10" fill="#b3eaf8"/>
+  <rect x="163" y="144" width="374" height="438" rx="38" fill="#fff" stroke="#bfddea" stroke-width="8"/>
+  <path d="M174 182h352v-1c0-17-14-31-31-31H205c-17 0-31 14-31 31v1Z" fill="#f1f8fb"/>
+  <circle cx="220" cy="214" r="7" fill="#57c3e4"/>
+  <circle cx="246" cy="214" r="7" fill="#d0e6ee"/>
+  <rect x="388" y="196" width="102" height="35" rx="12" fill="#f4fafc"/>
+  <rect x="403" y="207" width="70" height="12" rx="6" fill="#bfddea"/>
+  <circle cx="350" cy="395" r="145" fill="#f6fbfd" stroke="#d4e8ef" stroke-width="9"/>
+  <circle cx="350" cy="395" r="123" fill="url(#glass)" stroke="#fff" stroke-width="8"/>
+  <path d="M254 428c25-41 72-37 103-19 38 22 70 20 101-10 15 73-36 125-108 119-53-4-91-37-96-90Z" fill="#fff" opacity=".92"/>
+  <path d="M280 355c22-38 62-44 97-23 23 14 42 17 61 10-13 47-55 66-102 49-21-8-39-22-56-36Z" fill="#c7edfa"/>
+  <circle cx="449" cy="357" r="8" fill="#fff"/>
+  <circle cx="300" cy="458" r="9" fill="#fff"/>
+  <circle cx="420" cy="442" r="6" fill="#fff"/>
+  <path d="M181 587h338" stroke="#e1eef2" stroke-width="12" stroke-linecap="round"/>
+  <g transform="translate(480 454)">
+    <path d="M16 88c7-21 7-46 22-61 16-17 41-15 58-4 18 11 33 12 52 3 19-9 42-7 54 7 10 12 10 35 17 55H16Z" fill="#fff" stroke="#d7e9ef" stroke-width="5"/>
+    <path d="M23 63h184" stroke="#bce8f5" stroke-width="9" stroke-linecap="round"/>
+    <path d="M30 82h171" stroke="#d9f2f9" stroke-width="7" stroke-linecap="round"/>
+    <path d="M44 21c21 10 39 10 58 0" fill="none" stroke="#a8dcec" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <circle cx="604" cy="301" r="20" fill="#fff" stroke="#b5e8f7" stroke-width="6"/>
+  <circle cx="628" cy="253" r="10" fill="#fff" stroke="#b5e8f7" stroke-width="5"/>
+  <circle cx="142" cy="286" r="16" fill="#fff" stroke="#b5e8f7" stroke-width="5"/>
+</svg>
