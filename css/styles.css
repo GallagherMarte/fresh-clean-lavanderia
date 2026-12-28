@@ -140,10 +140,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .section-heading-split { display: flex; max-width: none; align-items: end; justify-content: space-between; gap: 2rem; text-align: left; }
 .section-heading-split h2 { margin-bottom: 0; }
 .section-heading-split > p { max-width: 320px; margin: 0 0 .35rem !important; color: var(--muted); }
-.gallery-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 1.15rem; }
+.gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.15rem; }
 .gallery-item { position: relative; display: block; overflow: hidden; padding: 0; background: #eaf7fb; border: 0; border-radius: 1rem; text-align: left; }
-.gallery-item img { display: block; width: 100%; height: 290px; object-fit: cover; transition: transform .45s ease; }
-.gallery-item-large img { height: 290px; }
+.gallery-item img { display: block; width: 100%; height: 250px; object-fit: cover; transition: transform .45s ease; }
+.gallery-item-poster img { object-fit: contain; }
 .gallery-item:hover img { transform: scale(1.035); }
 .gallery-item::after { position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(7, 37, 61, .65)); content: ""; pointer-events: none; }
 .gallery-caption { position: absolute; z-index: 1; right: 1.05rem; bottom: .95rem; left: 1.05rem; display: flex; align-items: center; justify-content: space-between; color: #fff; font-size: .88rem; font-weight: 700; }
@@ -305,6 +305,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @keyframes float-in { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
 @media (max-width: 991.98px) {
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .navbar-nav { align-items: stretch !important; padding: .75rem 0 1rem; }
   .navbar-nav .nav-item.ms-lg-3 { margin: .5rem 0 0 !important; }
   .hero-section { padding-top: 4rem; }
@@ -339,9 +340,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .service-card { min-height: 225px; }
   .section-heading-split { align-items: flex-start; flex-direction: column; gap: .8rem; }
   .section-heading-split > p { max-width: 500px; }
-  .gallery-grid { grid-template-columns: 1fr 1fr; }
-  .gallery-item-large { grid-column: 1 / -1; }
-  .gallery-item img, .gallery-item-large img { height: 245px; }
   .video-section { padding: 4rem 0; }
   .about-layout { grid-template-columns: 1fr; gap: 1rem; }
   .about-art { width: min(100%, 440px); margin: 0 auto; }
@@ -373,8 +371,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .pricing-cards { grid-template-columns: 1fr; gap: 1.2rem; }
   .price-card { min-height: 220px; }
   .gallery-grid { grid-template-columns: 1fr; }
-  .gallery-item-large { grid-column: auto; }
-  .gallery-item img, .gallery-item-large img { height: 250px; }
   .form-card { padding: 1.2rem; }
   .mode-options { gap: .45rem; }
   .mode-option span { padding: .45rem .55rem; font-size: .72rem; }
