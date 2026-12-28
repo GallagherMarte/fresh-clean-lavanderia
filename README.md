@@ -7,7 +7,7 @@ Proyecto académico ficticio de una página estática para una lavandería. No i
 - HTML, CSS y JavaScript vanilla.
 - Bootstrap 5 y Bootstrap Icons, servidos desde archivos locales.
 - GitHub Pages como opción de publicación estática.
-- YouTube Shorts integrados mediante reproductores oficiales en modo de privacidad mejorada.
+- YouTube Shorts con miniaturas y reproductores oficiales en modo de privacidad mejorada. El reproductor se carga al activar la miniatura. Cada Short ofrece un enlace directo.
 
 ## Estructura
 
@@ -58,6 +58,8 @@ python3 scripts/validate_site.py --output-dir _site
 
 La URL esperada es <https://gallaghermarte.github.io/fresh-clean-lavanderia/>.
 
-El workflow **Prepare and deploy GitHub Pages** valida y prepara el artefacto en cada `push` a `main`; ese evento no publica el sitio. El job de publicación solo puede ejecutarse mediante `workflow_dispatch` y requiere marcar explícitamente `publish`. Antes de usar esa opción, el propietario debe autorizar la publicación, configurar **Settings → Pages → Build and deployment → Source: GitHub Actions**, y establecer un revisor obligatorio para el entorno `github-pages` si quiere que GitHub solicite aprobación del propietario antes de desplegar. Este repositorio no habilita Pages ni ejecuta un despliegue automáticamente.
+El workflow **Validate and deploy GitHub Pages** valida los pull requests dirigidos a `main`. En `main`, publica los cambios después de cada push y admite una ejecución manual desde la pestaña **Actions**. La URL resultante queda disponible en el entorno `github-pages` de la ejecución.
+
+Antes de la primera publicación, configura **Settings → Pages → Build and deployment → Source → GitHub Actions**. Si el primer push ocurre antes de configurar Pages, ejecuta el workflow manualmente en `main` después de guardar la configuración.
 
 La página y el formulario pueden probarse localmente sin configurar Pages. Las solicitudes del formulario permanecen en el navegador donde se crean.

@@ -24,7 +24,7 @@ body {
   background: var(--white);
 }
 
-img, video { max-width: 100%; }
+img { max-width: 100%; }
 
 a { color: var(--blue); }
 
@@ -160,18 +160,31 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .gallery-control:hover, .dialog-close:hover { color: #fff; background: var(--navy); }
 
 .video-section { padding: 5rem 0; color: #fff; background: var(--navy); }
-.video-layout { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 3rem; }
+.video-layout { display: grid; gap: 1.75rem; }
 .eyebrow-light { color: #a5e5f3; }
 .video-copy h2, .contact-section h2 { margin: 0 0 1rem; color: #fff; font-size: clamp(2.2rem, 4vw, 3.4rem); }
-.video-copy > p:not(.eyebrow) { max-width: 390px; color: #c3d7e4; }
-.shorts-grid { display: grid; min-width: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.video-copy > p { margin: 0; color: #c3d7e4; }
+.shorts-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 .short-card { min-width: 0; }
-.short-title { margin: 0 0 .35rem; color: #fff; font-size: 1rem; font-weight: 750; }
-.short-description { min-height: 3.2em; margin: 0 0 .75rem; color: #c3d7e4; font-size: .78rem; line-height: 1.5; }
-.short-frame { overflow: hidden; aspect-ratio: 9 / 16; background: #071d31; border: 1px solid rgba(255,255,255,.2); border-radius: .9rem; box-shadow: 0 20px 55px rgba(0,0,0,.18); }
+.short-title { margin: 0 0 .65rem; color: #fff; font-size: 1rem; font-weight: 750; }
+.short-frame { display: grid; overflow: hidden; aspect-ratio: 9 / 16; background: #071d31; border: 1px solid rgba(255,255,255,.2); border-radius: .9rem; box-shadow: 0 20px 55px rgba(0,0,0,.18); }
 .short-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
-.short-link { display: inline-flex; align-items: center; gap: .45rem; margin-top: .7rem; color: #dcf4fb; font-size: .8rem; font-weight: 700; }
-.short-link:hover { color: #fff; }
+.short-frame:focus-within { outline: 2px solid #a5e5f3; outline-offset: 4px; }
+.short-preview { position: relative; display: grid; width: 100%; height: 100%; place-items: center; overflow: hidden; padding: 0; border: 0; color: #fff; background: linear-gradient(145deg, #164b6e, #071d31); }
+.short-frame[hidden], .short-preview[hidden] { display: none; }
+.short-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.short-preview-icon { position: relative; display: grid; width: 3.5rem; height: 3.5rem; place-items: center; border: 2px solid #fff; border-radius: 50%; background: #0b3157; font-size: 1.75rem; transition: background-color .18s ease, transform .18s ease; }
+.short-preview:hover .short-preview-icon, .short-preview:focus-visible .short-preview-icon { background: #12658a; transform: scale(1.06); }
+.short-link { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; margin-top: .35rem; color: #dcf4fb; font-size: .875rem; font-weight: 700; transition: color .18s ease; }
+.short-link:hover, .short-link:focus-visible { color: #fff; text-decoration: underline; }
+
+@media (min-width: 768px) {
+  .shorts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1200px) {
+  .shorts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
 .about-section { overflow: hidden; background: #f8fbfc; }
 .about-layout { display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; gap: 4rem; }
@@ -329,10 +342,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .gallery-grid { grid-template-columns: 1fr 1fr; }
   .gallery-item-large { grid-column: 1 / -1; }
   .gallery-item img, .gallery-item-large img { height: 245px; }
-  .video-layout { grid-template-columns: 1fr; gap: 1.5rem; }
-  .shorts-grid { gap: .9rem; }
   .video-section { padding: 4rem 0; }
-  .video-copy h2 br { display: none; }
   .about-layout { grid-template-columns: 1fr; gap: 1rem; }
   .about-art { width: min(100%, 440px); margin: 0 auto; }
   .about-copy { padding-top: .5rem; }
@@ -365,8 +375,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .gallery-grid { grid-template-columns: 1fr; }
   .gallery-item-large { grid-column: auto; }
   .gallery-item img, .gallery-item-large img { height: 250px; }
-  .shorts-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-  .short-description { min-height: 0; }
   .form-card { padding: 1.2rem; }
   .mode-options { gap: .45rem; }
   .mode-option span { padding: .45rem .55rem; font-size: .72rem; }

@@ -7,7 +7,7 @@ import shutil
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,10 +65,14 @@ def local_path(reference, base_dir):
 
 def validate_html():
     html_path = ROOT / "index.html"
+    html = html_path.read_text(encoding="utf-8")
     parser = SiteParser()
-    parser.feed(html_path.read_text(encoding="utf-8"))
+    parser.feed(html)
     parser.close()
     errors = []
+
+    if "demo-video" in html or "cc0-videos" in html:
+        errors.append("obsolete sample video reference")
 
     for duplicate in sorted(parser.duplicate_ids):
         errors.append(f"duplicate HTML id: {duplicate}")
@@ -81,7 +85,7 @@ def validate_html():
             continue
 
         if target is None:
-            fragment = unquote(urlsplit(reference).fragment)
+            fragment = unquote(urlsplit(reference).fragment) if reference.startswith("#") else ""
             if fragment and fragment not in parser.ids:
                 errors.append(f"missing in-page target: #{fragment}")
             continue
@@ -94,14 +98,18 @@ def validate_html():
     iframe_ids = []
     for iframe in parser.iframes:
         parsed = urlsplit(iframe.get("src", ""))
-        if parsed.hostname != "www.youtube-nocookie.com":
+        if parsed.scheme != "https" or parsed.netloc != "www.youtube-nocookie.com":
             errors.append("YouTube iframe must use youtube-nocookie.com")
             continue
         video_id = parsed.path.rsplit("/", 1)[-1]
         iframe_ids.append(video_id)
-        params = dict(item.split("=", 1) for item in parsed.query.split("&") if "=" in item)
-        if params.get("autoplay") != "0":
+        if parsed.path != f"/embed/{video_id}":
+            errors.append(f"Short {video_id} must use the YouTube embed path")
+        params = parse_qs(parsed.query)
+        if params.get("autoplay") != ["0"]:
             errors.append(f"autoplay must be disabled for Short {video_id}")
+        if params.get("controls") != ["1"]:
+            errors.append(f"Short {video_id} must show playback controls")
         if iframe.get("loading") != "lazy":
             errors.append(f"Short {video_id} must load lazily")
         if not iframe.get("title"):
@@ -111,6 +119,14 @@ def validate_html():
 
     if len(iframe_ids) != len(EXPECTED_SHORTS) or set(iframe_ids) != EXPECTED_SHORTS:
         errors.append("expected exactly the four requested YouTube Shorts")
+
+    links = [reference for attr, reference in parser.references if attr == "href"]
+    sources = [reference for attr, reference in parser.references if attr == "src"]
+    for video_id in sorted(EXPECTED_SHORTS):
+        if links.count(f"https://www.youtube.com/shorts/{video_id}") != 1:
+            errors.append(f"Short {video_id} must have one direct YouTube link")
+        if sources.count(f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg") != 1:
+            errors.append(f"Short {video_id} must have one YouTube thumbnail")
 
     css_path = ROOT / "css" / "styles.css"
     css = css_path.read_text(encoding="utf-8")

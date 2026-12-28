@@ -385,5 +385,22 @@
     if (event.key === "ArrowRight") showGalleryItem(galleryIndex + 1);
   });
 
+  document.querySelectorAll(".short-preview").forEach((preview) => {
+    const thumbnail = preview.querySelector("img");
+    const template = preview.nextElementSibling;
+    thumbnail.addEventListener("error", () => { thumbnail.hidden = true; });
+    if (thumbnail.complete && !thumbnail.naturalWidth) thumbnail.hidden = true;
+    preview.parentElement.hidden = false;
+    preview.hidden = false;
+    preview.addEventListener("click", () => {
+      const player = template.content.firstElementChild.cloneNode();
+      const url = new URL(player.src);
+      url.searchParams.set("autoplay", "1");
+      player.src = url.href;
+      preview.replaceWith(player);
+      player.focus();
+    });
+  });
+
   refreshStoredRequests();
 })();
