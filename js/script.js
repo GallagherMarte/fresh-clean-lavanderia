@@ -17,9 +17,6 @@
   const dateInput = document.getElementById("pickup-date");
   const quantityInput = document.getElementById("quantity");
   const quantityUnit = document.getElementById("quantity-unit");
-  const video = document.getElementById("demo-video");
-  const videoFallback = document.getElementById("video-fallback");
-
   if (!form) return;
 
   document.getElementById("current-year").textContent = String(new Date().getFullYear());
@@ -386,13 +383,6 @@
   galleryDialog.addEventListener("keydown", (event) => {
     if (event.key === "ArrowLeft") showGalleryItem(galleryIndex - 1);
     if (event.key === "ArrowRight") showGalleryItem(galleryIndex + 1);
-  });
-
-  video.addEventListener("error", () => {
-    videoFallback.hidden = false;
-  });
-  video.addEventListener("loadeddata", () => {
-    videoFallback.hidden = true;
   });
 
   refreshStoredRequests();
